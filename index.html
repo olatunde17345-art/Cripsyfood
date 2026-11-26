@@ -27,34 +27,48 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .logo { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
     .logo span { color: var(--text); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: #e2e8f0; }
     .cart-btn {
       background: var(--primary);
       color: white;
       border: none;
-      padding: 0.65rem 1.25rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 50px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.2s, background 0.2s;
     }
-    .cart-btn:hover { background: var(--primary-dark); transform: scale(1.03); }
+    .cart-btn:hover { background: var(--primary-dark); }
     .badge { background: white; color: var(--primary); padding: 2px 8px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
 
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: white;
-      padding: 4rem 5%;
+      padding: 3.5rem 5%;
       text-align: center;
     }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 0.75rem; }
-    .hero p { color: #cbd5e1; max-width: 600px; margin: 0 auto 1.5rem; font-size: 1.1rem; }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 0.6rem; }
+    .hero p { color: #cbd5e1; max-width: 600px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
     .search-box {
       max-width: 500px;
       margin: 0 auto;
@@ -66,7 +80,7 @@
     .search-box input {
       flex: 1;
       border: none;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.2rem;
       border-radius: 50px;
       outline: none;
       font-size: 1rem;
@@ -88,7 +102,6 @@
       cursor: pointer;
       font-weight: 600;
       color: var(--muted);
-      transition: all 0.2s;
     }
     .filter-btn.active, .filter-btn:hover {
       background: var(--primary);
@@ -110,11 +123,9 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      transition: transform 0.25s;
       display: flex;
       flex-direction: column;
     }
-    .card:hover { transform: translateY(-5px); }
     .card img { width: 100%; height: 190px; object-fit: cover; }
     .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .card-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--primary); font-weight: 700; }
@@ -130,56 +141,85 @@
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
     }
     .add-btn:hover { background: var(--primary); color: white; }
 
-    /* Cart Sidebar Modal */
+    /* Shared Drawer & Modal Styles */
     .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
       display: none; justify-content: flex-end; z-index: 200;
     }
+    .overlay.center { justify-content: center; align-items: center; padding: 1rem; }
     .overlay.open { display: flex; }
     .drawer {
-      background: white; width: 100%; max-width: 400px; height: 100%;
-      padding: 1.5rem; display: flex; flex-direction: column;
+      background: white; width: 100%; max-width: 420px; height: 100%;
+      padding: 1.5rem; display: flex; flex-direction: column; overflow-y: auto;
     }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
-    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 0; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
-    .qty-controls button {
-      background: #f1f5f9; border: none; width: 28px; height: 28px; border-radius: 6px; font-weight: bold; cursor: pointer;
+    .modal-box {
+      background: white; width: 100%; max-width: 500px; max-height: 90vh;
+      border-radius: 18px; padding: 1.5rem; overflow-y: auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
     }
-    .summary { border-top: 1px solid #e2e8f0; padding-top: 1rem; }
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-    .total-row { font-weight: 800; font-size: 1.2rem; margin-top: 0.5rem; }
-    .checkout-btn {
-      width: 100%; background: var(--primary); color: white; border: none;
-      padding: 0.9rem; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 1rem;
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 0.9rem; margin-bottom: 1rem;
     }
-    .checkout-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
 
-    /* Tracking Modal */
-    .tracking-box { text-align: center; padding: 2rem 1rem; }
-    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin: 1.5rem 0; }
+    /* Forms & Lists */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
+    }
+    .primary-btn {
+      width: 100%; background: var(--primary); color: white; border: none;
+      padding: 0.85rem; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .primary-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+    .record-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem; margin-bottom: 0.75rem; background: #f8fafc;
+    }
+    .status-pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 20px; background: #dcfce7; color: #166534;
+    }
+    .status-pill.pending { background: #fef3c7; color: #92400e; }
+
+    /* Cart Items */
+    .cart-items { flex: 1; overflow-y: auto; padding: 0.5rem 0; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
+    .qty-controls button { background: #f1f5f9; border: none; width: 28px; height: 28px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .summary { border-top: 1px solid #e2e8f0; padding-top: 1rem; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+    .total-row { font-weight: 800; font-size: 1.15rem; margin-top: 0.4rem; }
+    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin: 1.2rem 0; }
     .progress-fill { height: 100%; width: 35%; background: #22c55e; transition: width 1s ease; }
+
+    footer {
+      background: #0f172a; color: #cbd5e1; text-align: center; padding: 2rem 5%; font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">Cripsy<span>food</span></div>
-    <button class="cart-btn" onclick="toggleCart()">
-      🛒 Cart <span class="badge" id="cart-count">0</span>
-    </button>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="openModal('account-modal')" id="account-nav-btn">👤 Account</button>
+      <button class="nav-btn" onclick="openModal('transactions-modal')">🧾 Transactions</button>
+      <button class="nav-btn" onclick="openModal('support-modal')">💬 Complaints</button>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
   </header>
 
   <section class="hero">
     <h1>Hot, Crispy & Delivered Fast.</h1>
-    <p>Order your favorite meals in seconds. Freshly prepared and delivered straight to your doorstep.</p>
+    <p>Order your favorite meals in seconds. Track transactions, manage your account, and get 24/7 support.</p>
     <div class="search-box">
-      <input type="text" id="search-input" placeholder="Search jollof, burgers, chicken..." onkeyup="filterMenu()">
+      <input type="text" id="search-input" placeholder="Search jollof, burgers, chicken..." onkeyup="renderMenu()">
     </div>
   </section>
 
@@ -192,20 +232,86 @@
 
   <main class="menu-grid" id="menu-grid"></main>
 
+  <footer>
+    <p>&copy; 2026 Cripsyfood Delivery Platform | Need help with an order? <a href="#" onclick="openModal('support-modal'); return false;" style="color:#ff5722;">Submit a Complaint</a></p>
+  </footer>
+
   <!-- Cart Drawer -->
   <div class="overlay" id="cart-overlay">
     <div class="drawer" id="drawer-content">
-      <div class="drawer-header">
+      <div class="modal-header">
         <h2>Your Order</h2>
         <button class="close-btn" onclick="toggleCart()">&times;</button>
       </div>
       <div class="cart-items" id="cart-items"></div>
       <div class="summary">
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="payment-method">
+            <option value="Card / Paystack">Card / Instant Transfer</option>
+            <option value="CripsyWallet">CripsyWallet Balance</option>
+            <option value="Pay on Delivery">Pay on Delivery</option>
+          </select>
+        </div>
         <div class="summary-row"><span>Subtotal</span><span id="subtotal">₦0</span></div>
         <div class="summary-row"><span>Delivery Fee</span><span>₦1,000</span></div>
         <div class="summary-row total-row"><span>Total</span><span id="total">₦0</span></div>
-        <button class="checkout-btn" id="checkout-btn" onclick="placeOrder()" disabled>Confirm Order</button>
+        <button class="primary-btn" id="checkout-btn" onclick="placeOrder()" style="margin-top:1rem;" disabled>Confirm & Pay</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="overlay center" id="account-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>👤 Customer Account</h2>
+        <button class="close-btn" onclick="closeModal('account-modal')">&times;</button>
+      </div>
+      <div id="account-body"></div>
+    </div>
+  </div>
+
+  <!-- Transactions Modal -->
+  <div class="overlay center" id="transactions-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🧾 Transaction History</h2>
+        <button class="close-btn" onclick="closeModal('transactions-modal')">&times;</button>
+      </div>
+      <div id="transactions-list"></div>
+    </div>
+  </div>
+
+  <!-- Customer Complaints / Support Modal -->
+  <div class="overlay center" id="support-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>💬 Customer Support & Complaints</h2>
+        <button class="close-btn" onclick="closeModal('support-modal')">&times;</button>
+      </div>
+      <form onsubmit="submitComplaint(event)">
+        <div class="form-group">
+          <label>Order Reference (Optional)</label>
+          <input type="text" id="comp-order-id" placeholder="e.g. TXN-84920">
+        </div>
+        <div class="form-group">
+          <label>Issue Category</label>
+          <select id="comp-category" required>
+            <option value="Late Delivery">Late Delivery</option>
+            <option value="Wrong or Missing Item">Wrong or Missing Item</option>
+            <option value="Payment / Refund Issue">Payment / Refund Issue</option>
+            <option value="Food Quality">Food Quality</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Describe Your Complaint</label>
+          <textarea id="comp-message" rows="3" placeholder="Tell us what happened so we can resolve it quickly..." required></textarea>
+        </div>
+        <button type="submit" class="primary-btn">Submit Ticket</button>
+      </form>
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1rem;">Submitted Tickets</h3>
+      <div id="complaints-list"></div>
     </div>
   </div>
 
@@ -221,6 +327,13 @@
 
     let cart = [];
     let activeCategory = 'All';
+
+    // Persistent Demo State using localStorage
+    let currentUser = JSON.parse(localStorage.getItem('cf_user')) || null;
+    let transactions = JSON.parse(localStorage.getItem('cf_txns')) || [
+      { id: "TXN-40192", date: "Nov 25, 2026", items: "Smoky Party Jollof & Chicken (x1)", method: "Card / Paystack", amount: 5500, status: "Completed" }
+    ];
+    let complaints = JSON.parse(localStorage.getItem('cf_complaints')) || [];
 
     function renderMenu() {
       const search = document.getElementById('search-input').value.toLowerCase();
@@ -256,8 +369,7 @@
       renderMenu();
     }
 
-    function filterMenu() { renderMenu(); }
-
+    /* Cart Logic */
     function addToCart(id) {
       const existing = cart.find(i => i.id === id);
       if (existing) existing.qty++;
@@ -276,12 +388,11 @@
     function updateCartUI() {
       const count = cart.reduce((sum, i) => sum + i.qty, 0);
       document.getElementById('cart-count').innerText = count;
-
       const itemsEl = document.getElementById('cart-items');
       const checkoutBtn = document.getElementById('checkout-btn');
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<p style="color:#64748b; text-align:center; margin-top:2rem;">Your cart is empty. Add some delicious food!</p>`;
+        itemsEl.innerHTML = `<p style="color:#64748b; text-align:center; margin-top:2rem;">Your cart is empty.</p>`;
         document.getElementById('subtotal').innerText = '₦0';
         document.getElementById('total').innerText = '₦0';
         checkoutBtn.disabled = true;
@@ -313,29 +424,166 @@
     }
 
     function placeOrder() {
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const total = subtotal + 1000;
+      const method = document.getElementById('payment-method').value;
+      const txnId = "TXN-" + Math.floor(10000 + Math.random() * 90000);
+      const itemSummary = cart.map(i => `${i.name} (x${i.qty})`).join(", ");
+
+      // Save to Transaction History
+      transactions.unshift({
+        id: txnId,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        items: itemSummary,
+        method: method,
+        amount: total,
+        status: "Paid & Delivering"
+      });
+      localStorage.setItem('cf_txns', JSON.stringify(transactions));
+
       const drawer = document.getElementById('drawer-content');
       drawer.innerHTML = `
-        <div class="drawer-header">
-          <h2>Live Order Status</h2>
+        <div class="modal-header">
+          <h2>Order Confirmed</h2>
           <button class="close-btn" onclick="location.reload()">&times;</button>
         </div>
-        <div class="tracking-box">
+        <div style="text-align:center; padding:1.5rem 0.5rem;">
           <div style="font-size:3rem;">🛵</div>
-          <h3 style="margin-top:0.5rem;">Order Confirmed!</h3>
-          <p style="color:#64748b; margin-top:0.5rem;" id="status-text">Kitchen is preparing your Crispyfood meal...</p>
+          <h3>Receipt ID: ${txnId}</h3>
+          <p style="color:#64748b; margin-top:0.5rem;" id="status-text">Payment of ₦${total.toLocaleString()} confirmed via ${method}.</p>
           <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-          <p style="font-size:0.9rem; font-weight:600;">Estimated Arrival: 20 - 25 mins</p>
-          <button class="checkout-btn" onclick="location.reload()">Start New Demo Order</button>
+          <p style="font-size:0.85rem; color:#64748b; margin-bottom:1rem;">Recorded in your Transactions tab.</p>
+          <button class="primary-btn" onclick="location.reload()">Done</button>
         </div>
       `;
       setTimeout(() => {
-        document.getElementById('progress-fill').style.width = '75%';
-        document.getElementById('status-text').innerText = 'Rider Tunde is on the way to your location!';
-      }, 2000);
+        document.getElementById('progress-fill').style.width = '80%';
+        document.getElementById('status-text').innerText = 'Rider is en route with your Cripsyfood order!';
+      }, 1500);
+    }
+
+    /* Modals Navigation */
+    function openModal(id) {
+      if (id === 'account-modal') renderAccount();
+      if (id === 'transactions-modal') renderTransactions();
+      if (id === 'support-modal') renderComplaints();
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* Account Logic */
+    function updateAccountNav() {
+      const btn = document.getElementById('account-nav-btn');
+      btn.innerText = currentUser ? `👤 ${currentUser.name.split(' ')[0]}` : '👤 Account';
+    }
+
+    function renderAccount() {
+      const box = document.getElementById('account-body');
+      if (currentUser) {
+        box.innerHTML = `
+          <div class="record-card">
+            <p><strong>Name:</strong> ${currentUser.name}</p>
+            <p><strong>Email:</strong> ${currentUser.email}</p>
+            <p><strong>Delivery Address:</strong> ${currentUser.address}</p>
+            <p><strong>Wallet Balance:</strong> ₦25,000</p>
+          </div>
+          <button class="primary-btn" style="background:#ef4444;" onclick="logoutUser()">Sign Out</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <form onsubmit="saveUser(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="acc-name" placeholder="e.g. Olatunde Joseph" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="acc-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Default Delivery Address</label>
+              <input type="text" id="acc-address" placeholder="e.g. Redeemer's University, Ede" required>
+            </div>
+            <button type="submit" class="primary-btn">Create / Sign In to Account</button>
+          </form>
+        `;
+      }
+    }
+
+    function saveUser(e) {
+      e.preventDefault();
+      currentUser = {
+        name: document.getElementById('acc-name').value,
+        email: document.getElementById('acc-email').value,
+        address: document.getElementById('acc-address').value
+      };
+      localStorage.setItem('cf_user', JSON.stringify(currentUser));
+      updateAccountNav();
+      renderAccount();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('cf_user');
+      updateAccountNav();
+      renderAccount();
+    }
+
+    /* Transactions Logic */
+    function renderTransactions() {
+      const list = document.getElementById('transactions-list');
+      list.innerHTML = transactions.map(t => `
+        <div class="record-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${t.id}</strong>
+            <span class="status-pill">${t.status}</span>
+          </div>
+          <p style="font-size:0.85rem; color:#64748b; margin:4px 0;">${t.date} • ${t.method}</p>
+          <p style="font-size:0.9rem;">${t.items}</p>
+          <p style="font-weight:800; margin-top:4px;">₦${t.amount.toLocaleString()}</p>
+        </div>
+      `).join('');
+    }
+
+    /* Customer Complaints Logic */
+    function submitComplaint(e) {
+      e.preventDefault();
+      const ticket = {
+        id: "TKT-" + Math.floor(1000 + Math.random() * 9000),
+        orderId: document.getElementById('comp-order-id').value || "General Inquiry",
+        category: document.getElementById('comp-category').value,
+        message: document.getElementById('comp-message').value,
+        status: "Open - Under Review"
+      };
+      complaints.unshift(ticket);
+      localStorage.setItem('cf_complaints', JSON.stringify(complaints));
+      e.target.reset();
+      renderComplaints();
+    }
+
+    function renderComplaints() {
+      const list = document.getElementById('complaints-list');
+      if (complaints.length === 0) {
+        list.innerHTML = `<p style="color:#64748b; font-size:0.9rem;">No complaints submitted yet.</p>`;
+        return;
+      }
+      list.innerHTML = complaints.map(c => `
+        <div class="record-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${c.id} (${c.category})</strong>
+            <span class="status-pill pending">${c.status}</span>
+          </div>
+          <p style="font-size:0.8rem; color:#64748b;">Order: ${c.orderId}</p>
+          <p style="font-size:0.9rem; margin-top:4px;">${c.message}</p>
+        </div>
+      `).join('');
     }
 
     renderMenu();
     updateCartUI();
+    updateAccountNav();
   </script>
 </body>
 </html>
